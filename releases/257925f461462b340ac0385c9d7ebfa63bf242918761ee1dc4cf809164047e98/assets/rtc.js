@@ -1,0 +1,179 @@
+// The signaling socket carries a single offer/answer per guest. Its lifetime
+// also bounds the data connection so the sender can revoke an active share.
+export function failure(code) {
+    return Object.assign(new Error(code), { code });
+}
+
+export function linkedLife(parent) {
+    const life = new AbortController();
+    if (parent?.aborted) life.abort(parent.reason);
+    else parent?.addEventListener('abort', () => life.abort(parent.reason), {
+        once: true, signal: life.signal
+    });
+    return life;
+}
+
+export function deadline(life, milliseconds, code) {
+    const timer = setTimeout(() => life.abort(failure(code)), milliseconds);
+    const clear = () => {
+        clearTimeout(timer);
+        life.signal.removeEventListener('abort', clear);
+    };
+    life.signal.addEventListener('abort', clear, { once: true });
+    return clear;
+}
+
+function eventValue(target, event, signal, read) {
+    return new Promise((resolve, reject) => {
+        signal.throwIfAborted();
+        function finish(value) {
+            target.removeEventListener(event, check);
+            signal.removeEventListener('abort', abort);
+            resolve(value);
+        }
+        function check(e) {
+            const value = read(e);
+            if (value !== undefined) finish(value);
+        }
+        function abort() {
+            target.removeEventListener(event, check);
+            reject(signal.reason);
+        }
+        target.addEventListener(event, check);
+        signal.addEventListener('abort', abort, { once: true });
+    });
+}
+
+export function parsePacket(event) {
+    try {
+        const packet = JSON.parse(event.data);
+        if (typeof packet?.type === 'string') return packet;
+    } catch { /* A protocol error closes this session. */ }
+    return { type: 'invalid' };
+}
+
+export function send(socket, packet) {
+    if (socket.readyState !== WebSocket.OPEN) throw failure('network');
+    socket.send(JSON.stringify(packet));
+}
+
+function signalingUrl(path) {
+    const config = document.querySelector('meta[name="dropamine-signaling"]');
+    if (!config) return new URL(path, location.origin);
+    const raw = config.content;
+    const target = URL.canParse(raw) ? new URL(raw) : null;
+    const local = ['127.0.0.1', 'localhost', '[::1]'];
+    const loopback = target && local.includes(location.hostname) && local.includes(target.hostname) &&
+        ['http:', 'https:'].includes(target.protocol);
+    const firstParty = target?.protocol === 'https:' &&
+        /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+varinomics\.com$/.test(target.hostname);
+    if (!(loopback || firstParty) || (raw !== target.origin && raw !== target.origin + '/')) {
+        throw new Error('Invalid Dropamine signaling origin.');
+    }
+    return new URL(path, target.origin);
+}
+
+export async function connect(life) {
+    life.signal.throwIfAborted();
+    const url = signalingUrl('/signal');
+    url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
+    const socket = new WebSocket(url);
+    const failed = () => life.abort(failure('network'));
+    socket.addEventListener('close', failed, { signal: life.signal });
+    socket.addEventListener('error', failed, { signal: life.signal });
+    life.signal.addEventListener('abort', () => socket.close(), { once: true });
+    const clear = deadline(life, 10_000, 'network');
+    try {
+        await eventValue(socket, 'open', life.signal, () => true);
+        return socket;
+    } finally {
+        clear();
+    }
+}
+
+export function request(socket, packet, signal) {
+    // WebSocket events cannot run until this JavaScript task has yielded.
+    send(socket, packet);
+    return eventValue(socket, 'message', signal, parsePacket);
+}
+
+// A host socket serves several guests. Match the approval to this particular
+// guest and release the listener when the guest leaves or sharing stops.
+export function authorizeRelay(socket, peer, signal) {
+    signal.throwIfAborted();
+    send(socket, { type: 'authorize', peer });
+    return eventValue(socket, 'message', signal, event => {
+        const packet = parsePacket(event);
+        if (packet.type === 'authorized' && packet.peer === peer) return packet.relay ?? null;
+    });
+}
+
+function relayServer(relay) {
+    if (!relay || !Array.isArray(relay.urls) || !relay.urls.length ||
+        typeof relay.username !== 'string' || !relay.username ||
+        typeof relay.credential !== 'string' || !relay.credential) return null;
+    const firstPartyTurn = /^turns?:(?:[a-z0-9-]+\.)+varinomics\.com(?::\d+)?(?:\?transport=(?:udp|tcp))?$/i;
+    if (!relay.urls.every(url => typeof url === 'string' && firstPartyTurn.test(url))) return null;
+    return { urls: relay.urls, username: relay.username, credential: relay.credential };
+}
+
+export async function newConnection(life, relay) {
+    const { signal } = life;
+    const response = await fetch(signalingUrl('/rtc-config'), {
+        signal, credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error'
+    });
+    if (!response.ok) throw failure('network');
+    const { stun } = await response.json();
+    if (typeof stun !== 'string' || !/^stun:[\w.-]+(?::\d+)?$/i.test(stun)) throw failure('network');
+    signal.throwIfAborted();
+    const iceServers = [{ urls: stun }];
+    const turn = relayServer(relay);
+    if (turn) iceServers.push(turn);
+    const pc = new RTCPeerConnection({ iceServers });
+    signal.addEventListener('abort', () => pc.close(), { once: true });
+    let connected = false;
+    pc.addEventListener('connectionstatechange', () => {
+        if (pc.connectionState === 'connected') connected = true;
+        if (pc.connectionState === 'failed' || pc.connectionState === 'closed') {
+            life.abort(failure(connected ? 'transfer' : 'direct'));
+        }
+    }, { signal });
+    return pc;
+}
+
+export function incomingChannel(pc, signal) {
+    return eventValue(pc, 'datachannel', signal, event => event.channel);
+}
+
+export function untilOpen(channel, signal, callback) {
+    if (channel.readyState === 'open') callback();
+    else channel.addEventListener('open', callback, { once: true, signal });
+}
+
+// The offer and answer carry a bounded snapshot of the gathered candidates.
+// TCP/TLS relay allocations can take longer than a local or STUN candidate.
+export async function localDescription(pc, signal) {
+    await pc.setLocalDescription();
+    signal.throwIfAborted();
+    if (pc.iceGatheringState !== 'complete') {
+        await new Promise((resolve, reject) => {
+            const finish = () => {
+                clearTimeout(timer);
+                pc.removeEventListener('icegatheringstatechange', changed);
+                signal.removeEventListener('abort', finish);
+                if (signal.aborted) reject(signal.reason);
+                else resolve();
+            };
+            const changed = () => {
+                if (pc.iceGatheringState === 'complete') finish();
+            };
+            const gathersRelay = pc.getConfiguration().iceServers.length > 1;
+            const timer = setTimeout(finish, gathersRelay ? 12_000 : 5500);
+            pc.addEventListener('icegatheringstatechange', changed);
+            signal.addEventListener('abort', finish, { once: true });
+        });
+    }
+    const sdp = pc.localDescription?.sdp;
+    if (!sdp || !/^a=candidate:/m.test(sdp)) throw failure('direct');
+    return sdp;
+}

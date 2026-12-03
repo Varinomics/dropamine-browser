@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="dropamine-signaling" content="https://signal.dropamine.varinomics.com:8443">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Share a file · Dropamine | Varinomics</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/reset.css">
+    <link rel="stylesheet" href="/assets/tokens.css">
+    <link rel="stylesheet" href="/assets/layout.css">
+    <link rel="stylesheet" href="/assets/browser-share.css">
+    <script type="module" src="/assets/sender.js"></script>
+</head>
+<body>
+    <main>
+        <section class="compact-account-page" aria-labelledby="share-title">
+            <p class="mkt-eyebrow">Dropamine</p>
+            <h1 class="mkt-display" id="share-title">Share a file.</h1>
+            <div class="mkt-card share-panel">
+                <div id="drop-zone">
+                    <input id="file-input" type="file" hidden>
+                    <div id="file-summary" class="file-summary" hidden>
+                        <svg class="file-icon" width="32" height="38" viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 2h13l9 9v25H5z M18 2v10h9 M10 20h12 M10 25h8"/>
+                        </svg>
+                        <div><h2 id="file-name" dir="auto"></h2><p id="file-size"></p></div>
+                    </div>
+                    <div class="choose-row">
+                        <button id="choose-file" class="mkt-button" type="button">Choose a file</button>
+                        <p id="drop-hint">or drop one here</p>
+                    </div>
+                </div>
+                <div id="share-controls" hidden>
+                    <label class="password-toggle"><input id="use-password" type="checkbox"> Require a password</label>
+                    <div id="password-group" hidden>
+                        <label for="share-password">Share password</label>
+                        <input id="share-password" type="password" maxlength="1024" autocomplete="off" required>
+                    </div>
+                    <div id="link-group" hidden>
+                        <label for="share-link">Private link</label>
+                        <div class="link-row">
+                            <input id="share-link" type="text" readonly spellcheck="false">
+                            <button id="copy-link" class="mkt-button" type="button">Copy link</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="sharing-row" class="download-row" hidden>
+                    <div role="status" aria-atomic="true">
+                        <h2 id="status-heading"></h2>
+                        <p id="status-detail" hidden></p>
+                    </div>
+                    <button id="file-availability" class="mkt-button mkt-button-primary" type="button" disabled>Turn sharing on</button>
+                </div>
+                <noscript><p>Enable JavaScript to share a file.</p></noscript>
+                <div id="transfer-details" class="transfer-details" hidden>
+                    <table>
+                        <caption>Downloads</caption>
+                        <thead><tr>
+                            <th scope="col">Status</th><th scope="col">Recipient</th>
+                            <th scope="col">Received</th><th scope="col">Elapsed</th>
+                            <th scope="col">Avg. speed</th><th scope="col">Connection</th>
+                        </tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <p class="sender-note" id="sender-note" hidden>Keep this tab open while sharing.</p>
+        </section>
+    </main>
+    <footer class="copyright">© 2026 Varinomics Ltd - HE 434980 - Cyprus</footer>
+</body>
+</html>
