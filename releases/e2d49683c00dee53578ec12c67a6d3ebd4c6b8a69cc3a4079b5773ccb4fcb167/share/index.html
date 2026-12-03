@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="dropamine-signaling" content="https://signal.dropamine.varinomics.com:8443">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Download your file · Dropamine | Varinomics</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/reset.css">
+    <link rel="stylesheet" href="/assets/tokens.css">
+    <link rel="stylesheet" href="/assets/layout.css">
+    <link rel="stylesheet" href="/assets/browser-share.css">
+    <script type="module" src="/assets/bookmark-page.js"></script>
+</head>
+<body>
+    <main>
+        <section class="compact-account-page" aria-labelledby="share-title">
+            <p class="mkt-eyebrow">Dropamine</p>
+            <h1 class="mkt-display" id="share-title">Download your file.</h1>
+            <div class="mkt-card share-panel">
+                <div class="file-summary" id="file-summary" hidden>
+                    <svg class="file-icon" width="32" height="38" viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 2h13l9 9v25H5z M18 2v10h9 M10 20h12 M10 25h8"/>
+                    </svg>
+                    <div><h2 id="file-name" dir="auto"></h2><p id="file-size"></p></div>
+                </div>
+                <div class="download-row">
+                    <div role="status" aria-atomic="true">
+                        <h2 id="status-heading">Checking this share…</h2>
+                        <p id="status-detail" hidden></p>
+                    </div>
+                    <form id="password-group" method="post" autocomplete="off" hidden>
+                        <label for="share-password">Share password</label>
+                        <input id="share-password" type="password" maxlength="1024" autocomplete="off" required>
+                        <button class="mkt-button mkt-button-primary" type="submit">Unlock file</button>
+                    </form>
+                    <button class="mkt-button mkt-button-primary" id="download-button" type="button" hidden>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+                        Download file
+                    </button>
+                    <a class="mkt-button mkt-button-primary" id="save-file" download hidden>Save file</a>
+                    <button class="mkt-button" id="retry-button" type="button" hidden>Check again</button>
+                </div>
+                <progress id="download-progress" aria-label="Download progress" hidden></progress>
+                <noscript><p>Enable JavaScript to download the file.</p></noscript>
+                <div id="transfer-details" class="transfer-details" hidden>
+                    <table>
+                        <caption>Transfer details</caption>
+                        <thead><tr>
+                            <th scope="col">Sender</th><th scope="col">Elapsed</th>
+                            <th scope="col">Avg. speed</th><th scope="col">Connection</th>
+                        </tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <p class="sender-note" id="sender-note" hidden>The sender’s computer needs to stay online until the download finishes.</p>
+        </section>
+    </main>
+    <footer class="copyright">© 2026 Varinomics Ltd - HE 434980 - Cyprus</footer>
+</body>
+</html>
