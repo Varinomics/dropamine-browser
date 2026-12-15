@@ -1,0 +1,77 @@
+html {
+    color-scheme: dark;
+    scrollbar-color: var(--color-scrollbar) transparent;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: var(--size-base)/1.6 var(--font-body);
+}
+main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding: var(--space-lg) var(--space-md);
+}
+section { padding-block: clamp(2.5rem, 4vw, 4rem) clamp(2rem, 3.5vw, 3rem); }
+::selection { background: var(--color-selection); color: var(--color-text-strong); }
+:focus-visible { outline: 2px solid var(--color-link); outline-offset: 3px; }
+.mkt-eyebrow {
+    margin-bottom: var(--space-sm);
+    color: var(--color-orange-bright);
+    font: var(--size-xs)/1.6 var(--font-mono);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+}
+.mkt-display {
+    font-size: clamp(2rem, 3.6vw, 3.15rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: var(--tracking-display);
+}
+h2 { letter-spacing: var(--tracking-title); }
+.mkt-card {
+    padding: var(--space-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-top: 2px solid var(--mkt-card-accent);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+.mkt-card p { color: var(--color-text-muted); line-height: 1.65; }
+.mkt-button {
+    display: inline-flex;
+    min-height: 2.8rem;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    padding: .65rem 1rem;
+    border: 1px solid var(--color-border-control);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-control);
+    color: var(--color-text);
+    font-size: var(--size-sm);
+    cursor: pointer;
+    text-decoration: none;
+}
+.mkt-button:hover { border-color: var(--color-orange-bright); background: var(--color-surface-raised); }
+.mkt-button:active { background: var(--color-bg-alt); box-shadow: var(--shadow-pressed); }
+.mkt-button-primary {
+    border-color: var(--color-text-muted);
+    background: var(--color-surface-high);
+    color: var(--color-text-strong);
+}
+.mkt-button-primary:hover { background: color-mix(in srgb, var(--color-surface-high) 96%, white); }
+.mkt-button:disabled {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    box-shadow: none;
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+}
+@media (max-width: 480px) {
+    .mkt-display { font-size: clamp(1.85rem, 7vw, 2.1rem); }
+}
