@@ -1,0 +1,231 @@
+@font-face {
+    font-family: 'IBM Plex Sans';
+    src: url('fonts/ibm-plex-sans-latin-300-normal.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 300;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'IBM Plex Sans';
+    src: url('fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'IBM Plex Sans';
+    src: url('fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+}
+
+[hidden] { display: none !important; }
+body { min-height: 100dvh; }
+.mkt-eyebrow { text-transform: none; }
+.site-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    color: var(--color-text-muted);
+    font: var(--size-xs) / 1.5 var(--font-body);
+    padding: var(--space-md) var(--space-md) max(var(--space-md), env(safe-area-inset-bottom));
+}
+.site-footer > span { transform: translateY(.16em); }
+.site-footer img { height: auto; opacity: .8; }
+.site-footer a:is(:hover, :focus-visible) img { opacity: 1; }
+.compact-account-page { max-width: 43rem; margin-inline: auto; }
+.share-panel {
+    --mkt-card-accent: var(--color-orange);
+    margin-top: var(--space-xl);
+}
+.file-summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+}
+.file-icon { flex: 0 0 auto; color: var(--color-text-muted); }
+.file-summary > div { min-width: 0; }
+#file-name {
+    margin: 0;
+    font-size: clamp(1.15rem, 3vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+#file-size {
+    margin: .25rem 0 0;
+    font-family: var(--font-mono);
+    font-size: var(--size-xs);
+}
+.download-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-md);
+}
+#status-heading {
+    margin: 0;
+    font-size: var(--size-base);
+    font-weight: 600;
+    line-height: 1.4;
+}
+#status-detail { margin-top: .2rem; font-size: var(--size-sm); }
+.download-row .mkt-button { gap: .55rem; cursor: pointer; }
+#share-link {
+    width: 100%;
+    min-height: 2.8rem;
+    padding-inline: .75rem;
+    border: 1px solid var(--color-border-control);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    color: var(--color-text);
+}
+#download-progress { display: block; width: 100%; margin-top: var(--space-md); accent-color: var(--color-orange-bright); }
+#share-link { min-width: 0; font: var(--size-xs) / 1.5 var(--font-mono); }
+#share-link:disabled { border-color: var(--color-border); user-select: none; }
+#share-link:disabled::placeholder { color: var(--color-text-muted); opacity: 1; }
+.chooser, .choose-row, .choose-options {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+}
+.chooser { flex-wrap: wrap; column-gap: 1.25rem; }
+.choose-row { flex-wrap: wrap; min-width: 0; font-size: var(--size-lg); }
+.choose-options .mkt-button { width: 6.25rem; font-size: inherit; }
+#drop-hint { font-size: var(--size-base); white-space: nowrap; }
+#drop-zone {
+    border: 1px dashed var(--color-border-control);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+}
+#drop-zone.dragging { border-color: var(--color-orange-bright); background: var(--color-surface-raised); }
+#share-info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+@media (width > 36rem) {
+    /* Reserve the larger of the file and folder codes before the renderer loads. */
+    #share-info:has(#share-controls:not([hidden])) {
+        grid-template-columns: minmax(0, 1fr) minmax(196px, max-content);
+        min-height: 196px;
+    }
+}
+#share-info .file-summary {
+    grid-column: 1;
+    align-self: end;
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+#share-controls {
+    grid-column: 1;
+    align-self: start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .75rem;
+    margin-top: 1.5rem;
+}
+#share-qr {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    place-self: end;
+    height: auto;
+    border-radius: var(--radius-md);
+    image-rendering: pixelated;
+}
+#copy-link { width: 2.8rem; padding-inline: 0; }
+#copy-link[data-copied] .copy-icon, #copy-link:not([data-copied]) .copied-icon { display: none; }
+#sharing-row {
+    margin-top: .75rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--color-border);
+}
+.sender-note { margin: 1rem 0 0; color: var(--color-text-muted); font-size: var(--size-sm); }
+.transfer-details {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+    overflow-x: auto;
+}
+.transfer-details table { width: 100%; font-size: var(--size-sm); text-align: left; }
+.transfer-details caption { margin-bottom: .65rem; font-weight: 600; text-align: left; }
+.transfer-details th, .transfer-details td { padding: .3rem .6rem .3rem 0; vertical-align: top; }
+.transfer-details th { color: var(--color-text-muted); font-weight: 400; }
+.transfer-details td { font-variant-numeric: tabular-nums; }
+.transfer-details td[data-field="address"] { overflow-wrap: anywhere; }
+.transfer-details td[data-field="status"] { font-weight: 600; }
+.transfer-details th:last-child, .transfer-details td:last-child { padding-right: 0; }
+.transfer-details tbody tr + tr { border-top: 1px solid var(--color-border); }
+@media (max-width: 36rem) {
+    .share-panel { margin-top: var(--space-lg); padding: 1.25rem; }
+    .download-row { grid-template-columns: minmax(0, 1fr); }
+    .download-row .mkt-button { width: 100%; }
+    #drop-zone { padding: 1.25rem; }
+    .choose-row { font-size: var(--size-base); }
+    .choose-options { gap: var(--space-sm); }
+    .choose-options .mkt-button { padding-inline: .5rem; }
+    #drop-hint { font-size: var(--size-sm); }
+    #share-info { grid-template-columns: minmax(0, 1fr); }
+    #share-qr { grid-column: 1; grid-row: auto; margin: 1.5rem auto 0; }
+    .transfer-details table { font-size: var(--size-xs); }
+    .transfer-details th, .transfer-details td { padding-inline-end: .4rem; }
+}
+
+main.folder-share {
+    max-width: 90rem;
+    padding: clamp(.5rem, 1.5vw, var(--space-lg));
+}
+.folder-share .compact-account-page { max-width: none; padding: 0; }
+.folder-share .mkt-eyebrow { margin-bottom: var(--space-xs); }
+.folder-share .mkt-display { font-size: clamp(1.6rem, 3vw, 2.25rem); }
+.folder-share #share-title[hidden] + .share-panel { margin-top: var(--space-sm); }
+.folder-share .share-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-md);
+    align-items: center;
+    margin-top: var(--space-md);
+    padding: clamp(.5rem, 1.25vw, var(--space-md));
+}
+.folder-share .file-summary { min-height: 4.65rem; margin: 0; padding: 0; border: 0; }
+.folder-share #file-name { font-size: var(--size-lg); max-height: 2.7em; overflow: auto; }
+.folder-share .download-row { justify-items: end; text-align: right; }
+.folder-share .download-row:not(:has(.mkt-button:not([hidden]))) { grid-template-columns: minmax(0, 1fr); }
+.folder-share #download-progress, .folder-share .transfer-details { grid-column: 1 / -1; margin: 0; }
+#folder-browser {
+    grid-column: 1 / -1;
+    overflow: auto;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+#explorer-screen {
+    min-width: 32rem;
+    height: clamp(24rem, 100dvh - 19rem, 48rem);
+}
+#share-title[hidden] + .share-panel #explorer-screen { height: clamp(24rem, 100dvh - 16rem, 48rem); }
+@media (max-width: 52rem) {
+    .folder-share .share-panel { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+    .folder-share .download-row {
+        min-height: 2.8rem;
+        justify-items: start;
+        text-align: start;
+        gap: var(--space-sm);
+    }
+}
+@media (max-width: 36rem) {
+    .folder-share .download-row { min-height: 4.7rem; }
+}
