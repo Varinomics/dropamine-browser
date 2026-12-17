@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="dropamine-signaling" content="https://signal.dropem.now">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Open your share · dropem.now | Varinomics</title>
+    <link rel="icon" href="/releases/829fb6d289843ff10f8e270b474049cbd4d67a640b587d20c4f643cc898f1bd8/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/releases/829fb6d289843ff10f8e270b474049cbd4d67a640b587d20c4f643cc898f1bd8/assets/reset.css">
+    <link rel="stylesheet" href="/releases/829fb6d289843ff10f8e270b474049cbd4d67a640b587d20c4f643cc898f1bd8/assets/tokens.css">
+    <link rel="stylesheet" href="/releases/829fb6d289843ff10f8e270b474049cbd4d67a640b587d20c4f643cc898f1bd8/assets/layout.css">
+    <link rel="stylesheet" href="/releases/829fb6d289843ff10f8e270b474049cbd4d67a640b587d20c4f643cc898f1bd8/assets/browser-share.css">
+    <link rel="modulepreload" href="/releases/829fb6d289843ff10f8e270b474049cbd4d67a640b587d20c4f643cc898f1bd8/assets/peer.js">
+    <link rel="modulepreload" href="/releases/829fb6d289843ff10f8e270b474049cbd4d67a640b587d20c4f643cc898f1bd8/assets/folder.js">
+    <link rel="modulepreload" href="/releases/829fb6d289843ff10f8e270b474049cbd4d67a640b587d20c4f643cc898f1bd8/assets/file-view.js">
+    <link rel="modulepreload" href="/releases/829fb6d289843ff10f8e270b474049cbd4d67a640b587d20c4f643cc898f1bd8/assets/transfer-details.js">
+    <link rel="modulepreload" href="/releases/829fb6d289843ff10f8e270b474049cbd4d67a640b587d20c4f643cc898f1bd8/assets/transfer.js">
+    <link rel="modulepreload" href="/releases/829fb6d289843ff10f8e270b474049cbd4d67a640b587d20c4f643cc898f1bd8/assets/folder-channel.js">
+    <link rel="modulepreload" href="/releases/829fb6d289843ff10f8e270b474049cbd4d67a640b587d20c4f643cc898f1bd8/assets/rtc.js">
+    <link rel="modulepreload" href="/releases/829fb6d289843ff10f8e270b474049cbd4d67a640b587d20c4f643cc898f1bd8/vendor/noble-hashes/_md.js">
+    <link rel="modulepreload" href="/releases/829fb6d289843ff10f8e270b474049cbd4d67a640b587d20c4f643cc898f1bd8/vendor/noble-hashes/_u64.js">
+    <link rel="modulepreload" href="/releases/829fb6d289843ff10f8e270b474049cbd4d67a640b587d20c4f643cc898f1bd8/vendor/noble-hashes/sha2.js">
+    <link rel="modulepreload" href="/releases/829fb6d289843ff10f8e270b474049cbd4d67a640b587d20c4f643cc898f1bd8/vendor/noble-hashes/utils.js">
+    <link rel="modulepreload" href="/releases/829fb6d289843ff10f8e270b474049cbd4d67a640b587d20c4f643cc898f1bd8/assets/save.js">
+    <script type="module" src="/releases/829fb6d289843ff10f8e270b474049cbd4d67a640b587d20c4f643cc898f1bd8/assets/receiver.js"></script>
+</head>
+<body>
+    <main>
+        <section class="compact-account-page" aria-labelledby="share-title">
+            <p class="mkt-eyebrow">dropem.now</p>
+            <h1 class="mkt-display" id="share-title">Open your share.</h1>
+            <div class="mkt-card share-panel">
+                <div class="file-summary" id="file-summary" hidden>
+                    <svg class="file-icon" width="32" height="38" viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 2h13l9 9v25H5z M18 2v10h9 M10 20h12 M10 25h8"/>
+                    </svg>
+                    <div><h2 id="file-name" dir="auto"></h2><p id="file-size"></p></div>
+                </div>
+                <div class="download-row">
+                    <div role="status" aria-atomic="true">
+                        <h2 id="status-heading">Checking this share…</h2>
+                        <p id="status-detail" hidden></p>
+                    </div>
+                    <button class="mkt-button mkt-button-primary" id="download-button" type="button" hidden>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+                        <span id="download-label">Download file</span>
+                    </button>
+                    <a class="mkt-button mkt-button-primary" id="save-file" download hidden>Save file</a>
+                    <button class="mkt-button" id="retry-button" type="button" hidden>Check again</button>
+                </div>
+                <div class="download-meter">
+                    <progress id="download-progress" aria-label="Download progress" hidden></progress>
+                </div>
+                <section id="folder-browser" aria-label="Shared folder" hidden>
+                    <div id="explorer-screen"></div>
+                </section>
+                <noscript><p>Enable JavaScript to download the file.</p></noscript>
+                <div id="transfer-details" class="transfer-details" hidden>
+                    <table>
+                        <caption>Transfer details <span data-field="status" role="status"></span></caption>
+                        <thead><tr>
+                            <th scope="col">Sender</th><th scope="col">Elapsed</th>
+                            <th scope="col">Avg. speed</th><th scope="col">Connection</th>
+                        </tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <p class="sender-note" id="sender-note" hidden>The sender’s computer needs to stay online until the download finishes.</p>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <p>Direct and relayed transfers are encrypted. For completed transfers, dropem.now keeps both IP addresses, time, size and connection details for 30 days.</p>
+        <span>by</span>
+        <a href="https://varinomics.com/" target="_blank" rel="noopener noreferrer">
+            <img src="/releases/829fb6d289843ff10f8e270b474049cbd4d67a640b587d20c4f643cc898f1bd8/assets/varinomics.svg" width="132" height="18" alt="Varinomics">
+        </a>
+    </footer>
+</body>
+</html>
