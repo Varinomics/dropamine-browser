@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="dropamine-signaling" content="https://signal.dropem.now">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Share a file or folder · dropem.now | Varinomics</title>
+    <meta name="description" content="Share a file or folder from your browser with a link or QR code. Transfers are encrypted and no account is needed.">
+    <link rel="canonical" href="https://dropem.now/">
+    <meta property="og:url" content="https://dropem.now/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="dropem.now">
+    <meta property="og:title" content="Share a file or folder · dropem.now">
+    <meta property="og:description" content="Share a file or folder from your browser with a link or QR code. Transfers are encrypted and no account is needed.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Share a file or folder · dropem.now">
+    <meta name="twitter:description" content="Share a file or folder from your browser with a link or QR code. Transfers are encrypted and no account is needed.">
+    <link rel="icon" href="/releases/090119958e309bbf5bf3f6539acc01daf732a582769dcdf017cfaf0e94cd2c71/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/releases/090119958e309bbf5bf3f6539acc01daf732a582769dcdf017cfaf0e94cd2c71/assets/reset.css">
+    <link rel="stylesheet" href="/releases/090119958e309bbf5bf3f6539acc01daf732a582769dcdf017cfaf0e94cd2c71/assets/tokens.css">
+    <link rel="stylesheet" href="/releases/090119958e309bbf5bf3f6539acc01daf732a582769dcdf017cfaf0e94cd2c71/assets/layout.css">
+    <link rel="stylesheet" href="/releases/090119958e309bbf5bf3f6539acc01daf732a582769dcdf017cfaf0e94cd2c71/assets/browser-share.css">
+    <link rel="modulepreload" href="/releases/090119958e309bbf5bf3f6539acc01daf732a582769dcdf017cfaf0e94cd2c71/assets/peer.js">
+    <link rel="modulepreload" href="/releases/090119958e309bbf5bf3f6539acc01daf732a582769dcdf017cfaf0e94cd2c71/assets/folder.js">
+    <link rel="modulepreload" href="/releases/090119958e309bbf5bf3f6539acc01daf732a582769dcdf017cfaf0e94cd2c71/assets/file-view.js">
+    <link rel="modulepreload" href="/releases/090119958e309bbf5bf3f6539acc01daf732a582769dcdf017cfaf0e94cd2c71/assets/transfer-details.js">
+    <link rel="modulepreload" href="/releases/090119958e309bbf5bf3f6539acc01daf732a582769dcdf017cfaf0e94cd2c71/assets/transfer.js">
+    <link rel="modulepreload" href="/releases/090119958e309bbf5bf3f6539acc01daf732a582769dcdf017cfaf0e94cd2c71/assets/folder-channel.js">
+    <link rel="modulepreload" href="/releases/090119958e309bbf5bf3f6539acc01daf732a582769dcdf017cfaf0e94cd2c71/assets/rtc.js">
+    <link rel="modulepreload" href="/releases/090119958e309bbf5bf3f6539acc01daf732a582769dcdf017cfaf0e94cd2c71/vendor/noble-hashes/_md.js">
+    <link rel="modulepreload" href="/releases/090119958e309bbf5bf3f6539acc01daf732a582769dcdf017cfaf0e94cd2c71/vendor/noble-hashes/_u64.js">
+    <link rel="modulepreload" href="/releases/090119958e309bbf5bf3f6539acc01daf732a582769dcdf017cfaf0e94cd2c71/vendor/noble-hashes/sha2.js">
+    <link rel="modulepreload" href="/releases/090119958e309bbf5bf3f6539acc01daf732a582769dcdf017cfaf0e94cd2c71/vendor/noble-hashes/utils.js">
+    <script type="module" src="/releases/090119958e309bbf5bf3f6539acc01daf732a582769dcdf017cfaf0e94cd2c71/assets/sender.js"></script>
+</head>
+<body>
+    <main>
+        <section class="compact-account-page sender" aria-labelledby="share-title">
+            <p class="mkt-eyebrow">dropem.now</p>
+            <h1 class="mkt-display" id="share-title">Share a file or folder.</h1>
+            <div class="mkt-card share-panel">
+                <div class="share-source">
+                    <div id="drop-zone">
+                        <input id="file-input" type="file" hidden>
+                        <div class="chooser">
+                            <div class="choose-row">
+                                <span id="choose-action" aria-hidden="true">Choose a</span>
+                                <div class="choose-options">
+                                    <button id="choose-file" class="mkt-button" type="button" aria-label="Choose a file">File</button>
+                                    <span id="choose-or" aria-hidden="true" hidden>or</span>
+                                    <button id="choose-folder" class="mkt-button" type="button" aria-label="Choose a folder" hidden>Folder</button>
+                                </div>
+                            </div>
+                            <p id="drop-hint">or drop one here</p>
+                        </div>
+                    </div>
+                    <canvas id="share-qr" role="img" aria-label="QR code for private link" hidden></canvas>
+                </div>
+                <div id="share-controls" hidden>
+                    <textarea id="share-link" rows="2" wrap="soft" aria-label="Private link" readonly spellcheck="false" disabled></textarea>
+                    <button id="copy-link" class="mkt-button" type="button" aria-label="Copy link" disabled>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <g class="copy-icon">
+                                <rect x="8" y="8" width="12" height="12" rx="2"/>
+                                <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+                            </g>
+                            <path class="copied-icon" d="m5 12 4 4L19 6"/>
+                        </svg>
+                    </button>
+                </div>
+                <div id="sharing-row" role="status" aria-atomic="true" hidden>
+                    <h2 id="status-heading"></h2>
+                    <p id="status-detail" hidden></p>
+                </div>
+                <div id="share-info" hidden>
+                    <div id="file-summary" class="file-summary" hidden>
+                        <svg class="file-icon" width="32" height="38" viewBox="0 0 32 38" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 2h13l9 9v25H5z M18 2v10h9 M10 20h12 M10 25h8"/>
+                        </svg>
+                        <div><h2 id="file-name" dir="auto"></h2><p id="file-size"></p></div>
+                    </div>
+                    <ul id="shared-items" hidden></ul>
+                    <template id="shared-item">
+                        <li>
+                            <svg role="img" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path class="item-file" d="M5 2h9l5 5v15H5z M14 2v5h5 M9 12h6 M9 16h6"/>
+                                <path class="item-folder" d="M2 6a2 2 0 0 1 2-2h6l3 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z M2 10h20"/>
+                            </svg>
+                            <span dir="auto"></span>
+                        </li>
+                    </template>
+                </div>
+                <noscript><p>Enable JavaScript to share.</p></noscript>
+                <div id="transfer-details" class="transfer-details" hidden>
+                    <table>
+                        <caption>Downloads</caption>
+                        <thead><tr>
+                            <th scope="col">Status</th><th scope="col">Recipient</th>
+                            <th scope="col">Received</th><th scope="col">Elapsed</th>
+                            <th scope="col">Avg. speed</th><th scope="col">Connection</th>
+                        </tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <p class="sender-note" id="sender-note" hidden>Keep this tab open while sharing.</p>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <span>by</span>
+        <a href="https://varinomics.com/" target="_blank" rel="noopener noreferrer">
+            <img src="/releases/090119958e309bbf5bf3f6539acc01daf732a582769dcdf017cfaf0e94cd2c71/assets/varinomics.svg" width="132" height="18" alt="Varinomics">
+        </a>
+    </footer>
+</body>
+</html>
